@@ -61,7 +61,7 @@ The canvas uses a normalized coordinate system matching Houdini's node shape spe
 ---
 ### Editing Curves
 
-<img align="right" width="350" src="wiki/img/smooth.jpg">
+<img align="right" width="350" src="https://github.com/tcrowson/houdini_nodeshape_designer/raw/main/wiki/img/smooth.jpg">
 
 Select a single smooth point to reveal its **tangent handles**:
 - **Orange handle** — controls the outgoing curve direction
