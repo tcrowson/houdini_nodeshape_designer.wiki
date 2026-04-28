@@ -7,10 +7,11 @@ A browser-based tool for the niche task of creating custom node shapes for SideF
 </p>
 <hr>
 <p align="center">
-  <i>yes... this is absolute overkill for lowly node shapes... but it's fun</i>
+  <i>A superfluous tool no one ever asked for...</i>
 </p>
 
-![Houdini NodeShape Designer](https://raw.githubusercontent.com/tcrowson/houdini_nodeshape_designer/main/wiki/img/preview.png)
+![Houdini NodeShape Designer](/wiki/img/preview.png)
+
 
 ---
 
@@ -23,7 +24,7 @@ A browser-based tool for the niche task of creating custom node shapes for SideF
 - **Mirror & align** — flip or flatten selections horizontally or vertically
 - **Grid snapping** with configurable increment
 - **Background snap** — snap points to vertices on any visible layer
-- **Preset library** — a few built-in shapes to start from
+- **Preset library** — 17 built-in shapes to start from
 - **Import/export** — load existing `.json` shapes and download new ones
 - **Live preview** — real-time render of how the shape will look in Houdini
 - **JSON output** — formatted export with adjustable bake resolution
@@ -57,7 +58,10 @@ The canvas uses a normalized coordinate system matching Houdini's node shape spe
 | **S** | Smooth | Convert selected points to smooth (curved) |
 | **C** | Corner | Convert selected points to sharp corners |
 
+---
 ### Editing Curves
+
+<img align="right" width="350" src="wiki/img/smooth.jpg">
 
 Select a single smooth point to reveal its **tangent handles**:
 - **Orange handle** — controls the outgoing curve direction
@@ -66,42 +70,68 @@ Select a single smooth point to reveal its **tangent handles**:
 - **Ctrl+drag** a handle to break symmetry (adjust one side independently)
 - **Alt+drag** a handle to restore symmetry
 
+<br clear="right">
+
 ### Transform Gizmo
+
+<img align="right" width="350" src="wiki/img/xform.jpg">
 
 Select two or more points to activate the transform gizmo:
 - Drag **corner handles** to scale; hold **Shift** for uniform scale; hold **Ctrl+Shift** to scale around the centroid
 - Drag the **rotation handle** (above the top-center) to rotate; hold **Shift** to snap to 15° increments
 
+<br clear="right">
+
 ### Layers
+
+<img align="right" width="160" src="wiki/img/layers.jpg">
 
 The left panel lists all layers in the shape:
 
-| Layer | Purpose |
-|---|---|
-| **outline** | The main visible boundary of the node |
-| **inputs** | Input port positions and connection angles |
-| **outputs** | Output port positions and connection angles |
-| **icon** | Two corner points defining the icon bounding box |
-| **flag regions** | Custom areas for bypass, display, lock, and other UI indicators |
+- **outline** — the main visible boundary of the node
+- **inputs** — input port positions and connection angles
+- **outputs** — output port positions and connection angles
+- **icon** — two corner points defining the icon bounding box
+- **flag regions** — custom areas for bypass, display, lock, and other UI indicators 
+- Click a layer to make it active for editing. Use the **eye icon** to toggle visibility. 
+- Add new flag regions with the **+ Add Flag Region** button at the bottom of the panel.
 
-Click a layer to make it active for editing. Use the **eye icon** to toggle visibility. Add new flag regions with the **+ Add Flag Region** button at the bottom of the panel.
+<br clear="right">
 
 ### Ports (Inputs & Outputs)
 
+<img align="right" width="350" src="wiki/img/inputs.jpg">
+
 Select the **inputs** or **outputs** layer and add points to place ports. Each port point has an **angle handle** — drag it to set the connection direction (the angle at which wires attach). The default is 90° for inputs (wires enter from below) and 270° for outputs (wires leave upward).
+
+<br clear="right">
 
 ### Grid Snapping
 
+<img align="right" width="350" src="wiki/img/gridsnap.jpg">
+
 Press **G** to toggle grid snapping on/off. Use the **snap increment dropdown** in the toolbar to change the grid resolution (0.005 – 0.100). Grid dots appear on the canvas when snapping is active and you are zoomed in enough to see them.
 
+<br clear="right">
+
 ### Background Snap
+
+<img align="right" width="350" src="wiki/img/bgsnap.jpg">
+
 Press **Alt+G** (or click the background snap button in the toolbar) to toggle background snap on/off. When active, dragging a point will snap it to the nearest vertex on any visible layer. Useful for aligning flag region corners precisely to outline vertices.
+
+<br clear="right">
 
 ### Presets
 
+<img align="right" width="350" src="wiki/img/presets.jpg">
+
 Click the **grid icon** in the toolbar to open the preset library. Click any thumbnail to load that shape as a starting point. The preset loads immediately and replaces the current state (use undo to go back).
 
-### Exporting Your Shape
+<br clear="right">
+
+---
+## Exporting Your Shape
 
 1. **Name your shape** using the text field in the toolbar. This becomes the filename and the identifier Houdini uses.
 2. Adjust **Bake Resolution** in the right panel (4–64). Higher values produce smoother curves at the cost of a larger file. A value of 6–10 is usually sufficient.
@@ -188,6 +218,7 @@ The exported `.json` follows Houdini's node shape specification. All coordinates
 | **S** | Smooth selected points |
 | **C** | Corner selected points |
 | **G** | Toggle grid snap |
+| **Alt+G** | Toggle background snap |
 | **F** | Fit view to canvas |
 | **Delete / Backspace** | Delete selected points |
 | **Ctrl+Z** | Undo |
